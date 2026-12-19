@@ -76,3 +76,145 @@
   color: #64748b;
   line-height: 1.6;
 }
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.stat-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid #3b82f6;
+}
+
+.stat-card h3 {
+  color: #64748b;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.stat-card h2 {
+  font-size: 30px;
+  color: #1e293b;
+}
+
+.add-task form,
+.contact form {
+  background-color: white;
+  padding: 30px;
+  margin-top: 25px;
+  border-radius: 12px;
+  max-width: 650px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.add-task label,
+.contact label {
+  font-weight: bold;
+  color: #334155;
+  margin-top: 10px;
+}
+
+.add-task input,
+.add-task textarea,
+.add-task select,
+.contact input,
+.contact textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+}
+
+.add-task textarea,
+.contact textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.add-task input:focus,
+.add-task textarea:focus,
+.add-task select:focus,
+.contact input:focus,
+.contact textarea:focus {
+  border-color: #3b82f6;
+}
+
+.add-task button,
+.contact button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 13px;
+  border-radius: 7px;
+  font-size: 15px;
+  margin-top: 12px;
+}
+
+.add-task button:hover,
+.contact button:hover {
+  background-color: #2563eb;
+}
+
+.tasks-container {
+  background-color: white;
+  padding: 25px;
+  margin-top: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.tasks-container h3 {
+  margin-bottom: 20px;
+  color: #1e293b;
+}
+
+.about ul {
+  margin: 15px 0 0 25px;
+  line-height: 2;
+  color: #475569;
+}
+@media (max-width: 768px) {
+  .sidebar {
+    width: 180px;
+    padding: 20px 12px;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .main-content {
+    padding: 18px;
+  }
+}
+
