@@ -218,3 +218,80 @@
   }
 }
 
+
+.task-card {
+  background-color: #ffffff;
+  padding: 22px;
+  margin-top: 18px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid #3b82f6;
+}
+
+.task-card h3 {
+  color: #1e293b;
+  margin-bottom: 12px;
+}
+
+.task-card p {
+  margin-bottom: 10px;
+  color: #64748b;
+}
+
+.task-card button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  margin: 10px 8px 0 0;
+  cursor: pointer;
+}
+
+.task-card button:hover {
+  background-color: #2563eb;
+}
+
+.task-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-card input,
+.task-card textarea,
+.task-card select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+
+/* Search and Filter Styling */
+
+.tasks-container > input,
+.tasks-container > select {
+  padding: 12px;
+  margin: 12px 10px 15px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+  background-color: white;
+}
+
+.tasks-container > input {
+  width: 100%;
+  max-width: 350px;
+}
+
+.tasks-container > select {
+  min-width: 150px;
+}
+
+.tasks-container > input:focus,
+.tasks-container > select:focus {
+  border-color: #3b82f6;
+}
