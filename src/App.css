@@ -1068,3 +1068,185 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================= */
+/* DARK MODE */
+/* ============================= */
+
+.app-container.dark-mode {
+  background-color: #111827;
+  color: #f1f5f9;
+}
+
+.dark-mode .main-content {
+  background-color: #111827;
+  color: #f1f5f9;
+}
+
+.dark-mode .topbar {
+  background-color: #1e293b;
+  color: #f1f5f9;
+}
+
+.dark-mode .topbar-search {
+  background-color: #334155;
+}
+
+.dark-mode .topbar-search input {
+  color: #ffffff;
+}
+
+.dark-mode .topbar-user,
+.dark-mode .top-header,
+.dark-mode .page-heading,
+.dark-mode .section-heading {
+  color: #f1f5f9;
+}
+
+.dark-mode .welcome-banner {
+  background-color: #1e3a5f;
+  color: #ffffff;
+}
+
+.dark-mode .stat-card,
+.dark-mode .dashboard-tasks,
+.dark-mode .add-task-card,
+.dark-mode .about-card,
+.dark-mode .contact-info,
+.dark-mode .contact-form-card,
+.dark-mode .task-card {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+.dark-mode .stat-card p,
+.dark-mode .about-card p,
+.dark-mode .contact-info p,
+.dark-mode .task-details,
+.dark-mode .form-heading p {
+  color: #cbd5e1;
+}
+
+.dark-mode table {
+  color: #f1f5f9;
+}
+
+.dark-mode th {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+.dark-mode td {
+  border-color: #475569;
+}
+
+.dark-mode tr:hover {
+  background-color: #263449;
+}
+
+.dark-mode input,
+.dark-mode textarea,
+.dark-mode select {
+  background-color: #334155;
+  color: #ffffff;
+  border-color: #475569;
+}
+
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder {
+  color: #cbd5e1;
+}
+
+.dark-mode .task-filters,
+.dark-mode .task-filters select {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+.dark-mode .empty-message {
+  color: #cbd5e1;
+}
+
+/* Night Mode Toggle */
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: auto;
+  padding: 20px 0;
+  color: #cbd5e1;
+}
+
+.theme-switch {
+  width: 48px;
+  height: 25px;
+  border: none;
+  border-radius: 20px;
+  background-color: #64748b;
+  padding: 3px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.theme-switch span {
+  display: block;
+  width: 19px;
+  height: 19px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.theme-switch.active {
+  background-color: #2563eb;
+}
+
+.theme-switch.active span {
+  transform: translateX(23px);
+}
+
+/* Move Night Mode beside profile */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.theme-toggle {
+  margin-top: auto;
+  padding: 12px 10px;
+  justify-content: flex-start;
+  order: 1;
+}
+
+.sidebar-footer {
+  order: 2;
+  margin-top: 0;
+}
+.welcome-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 210px;
+  width: 100%;
+  padding: 30px 40px;
+  border-radius: 18px;
+  overflow: hidden;
+
+  background-color: #e5edff;
+  background-image: url("/taskflow-hero-illustration.png");
+  background-repeat: no-repeat;
+  background-position: right 25px center;
+  background-size: auto 90%;
+}
+
+.top-header .dashboard-welcome {
+  color: #2563eb !important;
+  font-weight: 700 !important;
+  font-size: 21px;
+}
+

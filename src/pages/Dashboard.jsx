@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-function Dashboard({ tasks }) {
+function Dashboard({ tasks, deletedTasks }) {
   const totalTasks = tasks.length;
 
   const completedTasks = tasks.filter(
@@ -9,28 +9,33 @@ function Dashboard({ tasks }) {
 
   const pendingTasks = tasks.filter((task) => task.status === "Pending").length;
 
-  const highPriorityTasks = tasks.filter(
-    (task) => task.priority === "High",
-  ).length;
+  const deletedCount = deletedTasks.length;
 
   return (
     <div className="dashboard">
+      {/* Dashboard Header */}
       <div className="top-header">
         <h1>Dashboard</h1>
-        <span>Welcome to TaskFlow!</span>
+
+        <span className="dashboard-welcome">Welcome to TaskFlow!</span>
       </div>
 
+      {/* Welcome Banner */}
       <div className="welcome-banner">
         <div>
           <h2>Stay Productive!</h2>
+
           <p>Organize your tasks and get more done.</p>
+
           <Link to="/add-task" className="banner-button">
             Add New Task →
           </Link>
         </div>
+
         <div className="banner-icon">📋</div>
       </div>
 
+      {/* Dashboard Statistics */}
       <div className="stats-container">
         <div className="stat-card">
           <span>☑️</span>
@@ -51,15 +56,17 @@ function Dashboard({ tasks }) {
         </div>
 
         <div className="stat-card">
-          <span>⭐</span>
-          <h3>{highPriorityTasks}</h3>
-          <p>High Priority</p>
+          <span>🗑️</span>
+          <h3>{deletedCount}</h3>
+          <p>Deleted</p>
         </div>
       </div>
 
+      {/* Your Tasks */}
       <div className="dashboard-tasks">
         <div className="section-heading">
           <h2>Your Tasks</h2>
+
           <Link to="/add-task">+ Add Task</Link>
         </div>
 
@@ -74,7 +81,7 @@ function Dashboard({ tasks }) {
                   <th>Task Title</th>
                   <th>Status</th>
                   <th>Priority</th>
-                  <th>Action</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
 
@@ -82,12 +89,15 @@ function Dashboard({ tasks }) {
                 {tasks.map((task, index) => (
                   <tr key={task.id}>
                     <td>{index + 1}</td>
+
                     <td>{task.title}</td>
+
                     <td>
                       <span className={`status ${task.status.toLowerCase()}`}>
                         {task.status}
                       </span>
                     </td>
+
                     <td>
                       <span
                         className={`priority ${task.priority.toLowerCase()}`}
@@ -95,6 +105,7 @@ function Dashboard({ tasks }) {
                         {task.priority}
                       </span>
                     </td>
+
                     <td>
                       <Link to="/my-tasks" className="view-button">
                         View

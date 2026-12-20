@@ -1,10 +1,24 @@
 import { NavLink } from "react-router-dom";
 
-function Sidebar() {
+import {
+  LayoutDashboard,
+  PlusCircle,
+  ClipboardList,
+  Info,
+  Mail,
+  CheckSquare,
+  Sun,
+  Moon,
+} from "lucide-react";
+
+function Sidebar({ darkMode, setDarkMode }) {
   return (
     <div className="sidebar">
       <div className="logo">
-        <h2>📋 TaskFlow</h2>
+        <h2>
+          <CheckSquare size={27} />
+          TaskFlow
+        </h2>
         <p>Manage your work</p>
       </div>
 
@@ -12,15 +26,18 @@ function Sidebar() {
 
       <nav>
         <NavLink to="/" end>
-          <span>▦</span> Dashboard
+          <LayoutDashboard size={20} />
+          Dashboard
         </NavLink>
 
         <NavLink to="/add-task">
-          <span>＋</span> Add Task
+          <PlusCircle size={20} />
+          Add Task
         </NavLink>
 
         <NavLink to="/my-tasks">
-          <span>☑</span> My Tasks
+          <ClipboardList size={20} />
+          My Tasks
         </NavLink>
       </nav>
 
@@ -28,18 +45,36 @@ function Sidebar() {
 
       <nav>
         <NavLink to="/about">
-          <span>ⓘ</span> About
+          <Info size={20} />
+          About
         </NavLink>
 
         <NavLink to="/contact">
-          <span>✉</span> Contact
+          <Mail size={20} />
+          Contact
         </NavLink>
       </nav>
 
+      {/* Night Mode Toggle */}
+      <div className="theme-toggle">
+        <Sun size={19} />
+
+        <button
+          type="button"
+          className={`theme-switch ${darkMode ? "active" : ""}`}
+          onClick={() => setDarkMode(!darkMode)}
+          aria-label="Toggle dark mode"
+        >
+          <span></span>
+        </button>
+
+        <Moon size={19} />
+      </div>
+
       <div className="sidebar-footer">
-        <div className="profile-icon">U</div>
+        <div className="profile-icon">H</div>
         <div>
-          <strong>TaskFlow User</strong>
+          <strong>Harman Afzal</strong>
           <p>Personal Workspace</p>
         </div>
       </div>

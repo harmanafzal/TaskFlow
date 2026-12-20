@@ -16,9 +16,30 @@ function App() {
     return savedTasks ? JSON.parse(savedTasks) : [];
   });
 
+  const [deletedTasks, setDeletedTasks] = useState(() => {
+    const savedDeletedTasks = localStorage.getItem("taskflow-deleted");
+    return savedDeletedTasks ? JSON.parse(savedDeletedTasks) : [];
+  });
+
+  // Dark Mode State
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem("taskflow-theme") === "dark";
+  });
+
+  // Save tasks
   useEffect(() => {
     localStorage.setItem("taskflow-tasks", JSON.stringify(tasks));
   }, [tasks]);
+
+  // Save deleted tasks
+  useEffect(() => {
+    localStorage.setItem("taskflow-deleted", JSON.stringify(deletedTasks));
+  }, [deletedTasks]);
+
+  // Save theme
+  useEffect(() => {
+    localStorage.setItem("taskflow-theme", darkMode ? "dark" : "light");
+  }, [darkMode]);
 
   // Add Task
   const addTask = (newTask) => {
@@ -30,7 +51,15 @@ function App() {
 
   // Delete Task
   const deleteTask = (id) => {
-    setTasks((previousTasks) => previousTasks.filter((task) => task.id !== id));
+    const taskToDelete = tasks.find((task) => task.id === id);
+
+    if (taskToDelete) {
+      setDeletedTasks((previousTasks) => [...previousTasks, taskToDelete]);
+
+      setTasks((previousTasks) =>
+        previousTasks.filter((task) => task.id !== id),
+      );
+    }
   };
 
   // Update Task
@@ -44,8 +73,8 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="app-container">
-        <Sidebar />
+      <div className={`app-container ${darkMode ? "dark-mode" : ""}`}>
+        <Sidebar darkMode={darkMode} setDarkMode={setDarkMode} />
 
         <main className="main-content">
           {/* Top Header */}
@@ -59,15 +88,18 @@ function App() {
               <span className="notification-icon">🔔</span>
 
               <div className="topbar-user">
-                <div className="topbar-avatar">U</div>
-                <span>TaskFlow User</span>
+                <div className="topbar-avatar">H</div>
+                <span>Harman Afzal</span>
               </div>
             </div>
           </div>
 
           {/* Pages */}
           <Routes>
-            <Route path="/" element={<Dashboard tasks={tasks} />} />
+            <Route
+              path="/"
+              element={<Dashboard tasks={tasks} deletedTasks={deletedTasks} />}
+            />
 
             <Route path="/add-task" element={<AddTask addTask={addTask} />} />
 
