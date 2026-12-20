@@ -786,3 +786,104 @@
     width: 100%;
   }
 }
+
+/* Add Task Page */
+.add-task-card {
+  background: white;
+  max-width: 750px;
+  padding: 30px;
+  margin-top: 25px;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.form-heading {
+  margin-bottom: 25px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.form-heading h2 {
+  color: #1e293b;
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.form-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.add-task-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.add-task-card label {
+  color: #334155;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.add-task-card input,
+.add-task-card textarea,
+.add-task-card select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+  outline: none;
+}
+
+.add-task-card textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.add-task-card input:focus,
+.add-task-card textarea:focus,
+.add-task-card select:focus {
+  border-color: #2563eb;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.add-task-card button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.add-task-card button:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 480px) {
+  .add-task-card {
+    padding: 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

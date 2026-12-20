@@ -30,41 +30,62 @@ function AddTask({ addTask }) {
 
   return (
     <div className="add-task">
-      <h1>Add New Task</h1>
-      <p>Create a new task for your work.</p>
+      <div className="page-heading">
+        <h1>Add New Task</h1>
+        <p>Create and organize a new task for your work.</p>
+      </div>
 
-      <form onSubmit={handleSubmit}>
-        <label>Task Title</label>
-        <input
-          type="text"
-          placeholder="Enter task title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          required
-        />
+      <div className="add-task-card">
+        <div className="form-heading">
+          <h2>Task Information</h2>
+          <p>Fill in the details below to create your task.</p>
+        </div>
 
-        <label>Description</label>
-        <textarea
-          placeholder="Enter task description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
+        <form onSubmit={handleSubmit}>
+          <label>Task Title</label>
+          <input
+            type="text"
+            placeholder="Enter task title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            required
+          />
 
-        <label>Priority</label>
-        <select value={priority} onChange={(e) => setPriority(e.target.value)}>
-          <option value="High">High</option>
-          <option value="Medium">Medium</option>
-          <option value="Low">Low</option>
-        </select>
+          <label>Description</label>
+          <textarea
+            placeholder="Write a short description..."
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
 
-        <label>Status</label>
-        <select value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option value="Pending">Pending</option>
-          <option value="Completed">Completed</option>
-        </select>
+          <div className="form-row">
+            <div>
+              <label>Priority</label>
+              <select
+                value={priority}
+                onChange={(e) => setPriority(e.target.value)}
+              >
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
 
-        <button type="submit">Add Task</button>
-      </form>
+            <div>
+              <label>Status</label>
+              <select
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
+              >
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit">＋ Create Task</button>
+        </form>
+      </div>
     </div>
   );
 }
