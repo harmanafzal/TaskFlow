@@ -48,6 +48,24 @@ function App() {
         <Sidebar />
 
         <main className="main-content">
+          {/* Top Header */}
+          <div className="topbar">
+            <div className="topbar-search">
+              <span>🔍</span>
+              <input type="text" placeholder="Search anything..." />
+            </div>
+
+            <div className="topbar-right">
+              <span className="notification-icon">🔔</span>
+
+              <div className="topbar-user">
+                <div className="topbar-avatar">U</div>
+                <span>TaskFlow User</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Pages */}
           <Routes>
             <Route path="/" element={<Dashboard tasks={tasks} />} />
 
