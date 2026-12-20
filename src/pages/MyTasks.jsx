@@ -8,7 +8,6 @@ function MyTasks({ tasks, deleteTask, updateTask }) {
   const [editPriority, setEditPriority] = useState("Medium");
   const [editStatus, setEditStatus] = useState("Pending");
 
-  // Search and Filter States
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
   const [priorityFilter, setPriorityFilter] = useState("All");
@@ -67,45 +66,49 @@ function MyTasks({ tasks, deleteTask, updateTask }) {
 
   return (
     <div className="my-tasks">
-      <h1>My Tasks</h1>
-      <p>View and manage all your tasks here.</p>
+      <div className="page-heading">
+        <h1>My Tasks</h1>
+        <p>Organize, track and manage all your tasks.</p>
+      </div>
 
       <div className="tasks-container">
-        <h3>All Tasks ({filteredTasks.length})</h3>
+        <div className="tasks-top">
+          <h2>All Tasks ({filteredTasks.length})</h2>
+          <span className="total-label">Total: {tasks.length}</span>
+        </div>
 
-        {/* Search */}
-        <input
-          type="text"
-          placeholder="Search tasks by title..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
+        <div className="task-filters">
+          <input
+            type="text"
+            placeholder="🔍 Search tasks..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
 
-        {/* Status Filter */}
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-        >
-          <option value="All">All Status</option>
-          <option value="Pending">Pending</option>
-          <option value="Completed">Completed</option>
-        </select>
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+          >
+            <option value="All">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+          </select>
 
-        {/* Priority Filter */}
-        <select
-          value={priorityFilter}
-          onChange={(e) => setPriorityFilter(e.target.value)}
-        >
-          <option value="All">All Priorities</option>
-          <option value="High">High</option>
-          <option value="Medium">Medium</option>
-          <option value="Low">Low</option>
-        </select>
+          <select
+            value={priorityFilter}
+            onChange={(e) => setPriorityFilter(e.target.value)}
+          >
+            <option value="All">All Priorities</option>
+            <option value="High">High Priority</option>
+            <option value="Medium">Medium Priority</option>
+            <option value="Low">Low Priority</option>
+          </select>
+        </div>
 
         {filteredTasks.length === 0 ? (
-          <p>No matching tasks found.</p>
+          <p className="empty-message">No matching tasks found.</p>
         ) : (
-          filteredTasks.map((task) => (
+          filteredTasks.map((task, index) => (
             <div className="task-card" key={task.id}>
               {editingId === task.id ? (
                 <form onSubmit={handleUpdate}>
@@ -150,20 +153,34 @@ function MyTasks({ tasks, deleteTask, updateTask }) {
                 </form>
               ) : (
                 <>
+                  <div className="task-card-heading">
+                    <span className="task-number">Task #{index + 1}</span>
+
+                    <div className="task-actions">
+                      <button onClick={() => handleEdit(task)}>✏️ Edit</button>
+
+                      <button
+                        className="delete-button"
+                        onClick={() => handleDelete(task.id)}
+                      >
+                        🗑 Delete
+                      </button>
+                    </div>
+                  </div>
+
                   <h3>{task.title}</h3>
-                  <p>{task.description}</p>
 
-                  <p>
-                    <strong>Priority:</strong> {task.priority}
-                  </p>
+                  <p>{task.description || "No description added."}</p>
 
-                  <p>
-                    <strong>Status:</strong> {task.status}
-                  </p>
+                  <div className="task-details">
+                    <span className={`status ${task.status.toLowerCase()}`}>
+                      {task.status}
+                    </span>
 
-                  <button onClick={() => handleEdit(task)}>Edit</button>
-
-                  <button onClick={() => handleDelete(task.id)}>Delete</button>
+                    <span className={`priority ${task.priority.toLowerCase()}`}>
+                      {task.priority} Priority
+                    </span>
+                  </div>
                 </>
               )}
             </div>

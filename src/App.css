@@ -645,3 +645,144 @@
     justify-content: space-between;
   }
 }
+
+
+/* My Tasks Page */
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.page-heading h1 {
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.page-heading p {
+  color: #64748b;
+}
+
+.tasks-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.tasks-top h2 {
+  color: #1e293b;
+  font-size: 21px;
+}
+
+.total-label {
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.task-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.task-filters input,
+.task-filters select {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+}
+
+.task-filters input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.task-filters select {
+  min-width: 160px;
+}
+
+.task-card {
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #2563eb;
+  padding: 22px;
+  margin-top: 16px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.task-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.task-number {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.task-actions button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.task-actions .delete-button {
+  background: #dc2626;
+}
+
+.task-card h3 {
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.task-card > p {
+  color: #64748b;
+  margin-bottom: 18px;
+}
+
+.task-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+}
+
+@media (max-width: 480px) {
+  .task-card-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .task-filters {
+    flex-direction: column;
+  }
+
+  .task-filters input,
+  .task-filters select {
+    width: 100%;
+  }
+}
