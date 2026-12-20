@@ -1,9 +1,11 @@
 # TaskFlow — Task Management System
 
 ## Project Overview
+
 TaskFlow is a simple and user-friendly Task Management System developed using React.js. It helps users organize their daily tasks, manage priorities, and track task progress through a clean and responsive dashboard.
 
 ## Features
+
 - Dashboard with task statistics.
 - Add new tasks.
 - View all tasks.
@@ -18,6 +20,7 @@ TaskFlow is a simple and user-friendly Task Management System developed using Re
 - LocalStorage for saving tasks in the browser.
 
 ## Technologies Used
+
 - React.js
 - JavaScript
 - HTML5
@@ -53,7 +56,31 @@ To create a production build, run:
 `npm run build`
 
 ## Project Type
+
 Individual BS Computer Science — 5th Semester Project
 
 ## Developer
+
 Developed as a Web Technology Semester Project.
+
+## Screenshots
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Add Task
+
+![Add Task](screenshots/add%20task.png)
+
+### My Tasks
+
+![My Tasks](screenshots/my%20task.png)
+
+### About
+
+![About](screenshots/about.png)
+
+### Contact
+
+![Contact](screenshots/contact%20.png)
