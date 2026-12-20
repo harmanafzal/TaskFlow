@@ -1,16 +1,64 @@
-# React + Vite
+# TaskFlow — Task Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Project Overview
 
-Currently, two official plugins are available:
+TaskFlow is a simple and user-friendly Task Management System developed using React.js. It helps users organize their daily tasks, manage priorities, and track task progress through a clean and responsive dashboard.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Dashboard with task statistics.
+- Add new tasks.
+- View all tasks.
+- Edit existing tasks.
+- Delete tasks.
+- Set task priority (High, Medium, Low).
+- Manage task status (Pending, Completed).
+- Search tasks.
+- Filter tasks by status and priority.
+- About and Contact pages.
+- Responsive design for mobile and desktop.
+- LocalStorage for saving tasks in the browser.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies Used
 
-## Expanding the Oxlint configuration
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- React Router DOM
+- Vite
+- LocalStorage
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Installation and Setup
+
+1. Clone the repository:
+
+   `git clone YOUR_GITHUB_REPOSITORY_LINK`
+
+2. Open the project folder:
+
+   `cd taskflow`
+
+3. Install dependencies:
+
+   `npm install`
+
+4. Start the development server:
+
+   `npm run dev`
+
+5. Open the local URL shown in the terminal.
+
+## Production Build
+
+To create a production build, run:
+
+`npm run build`
+
+## Project Type
+
+Individual BS Computer Science — 5th Semester Project
+
+## Developer
+
+Developed as a Web Technology Semester Project.
